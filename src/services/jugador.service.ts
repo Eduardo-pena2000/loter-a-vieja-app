@@ -54,6 +54,15 @@ export class JugadorService {
                     })
                 )
     }
+
+    loginAnonimo(){
+        return this.http.post(`${ base_url }/api/login/anonymous`, {} )
+                .pipe(
+                    tap( (resp: any) => {
+                        this.guardarLocalStorage( resp.token );
+                    })
+                )
+    }
     
     crearJugador(formData: any) { 
         return this.http.post(`${ base_url }/api/registro`, formData )

@@ -43,12 +43,28 @@ export class LoginPage implements OnInit {
     this.menuCtrl.toggle();
   }
 
-  ngOnInit() {
-    let respuestas = this.jugadorService.leerUsr();
-    this.loginForm.reset({
-      email:          respuestas.email ,
-      password:       respuestas.password,
-      guardarUsuario: respuestas.remember
+  async ngOnInit() {
+    await this.controlDeCarga.mostrarLoader('Entrando al juego...');
+    this.jugadorService.loginAnonimo().subscribe( async (resp:any) => { 
+      this.controlDeCarga.ocultarLoader();
+      if( resp.ok ){ 
+        await this.menuCtrl.enable(true); 
+        if(resp.tableros) {
+          for(let i = 0; i < resp.tableros.length; i++ ){
+            resp.tableros[i].idTablero = resp.tableros[i]._id;
+            delete resp.tableros[i]._id;
+          }
+          this.tablerosService.actualizarTableros( resp.tableros ) ;
+          this.tablerosService.guardarTableros() ;
+        }
+        await this.home();
+      }else{ 
+        console.log('Error ',resp.msg); 
+        this.mensajeError('Error al iniciar sesión anónima');
+      }  
+    }, ( estatusError:any ) => {
+      this.controlDeCarga.ocultarLoader();
+      this.mensajeError( 'Error con el servidor. Revisa tu BD.' );
     });
   }
 
