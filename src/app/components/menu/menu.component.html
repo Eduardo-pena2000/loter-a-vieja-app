@@ -1,0 +1,84 @@
+<ion-menu
+  side="end"
+  menuId="menuLoteria"
+  contentId="principal"
+  class='fondo-menu'
+  menuClose="left"
+  type="overlay"
+  >
+  <ion-content>
+    <div class="container menu-superior linea-fondo">
+      <div class="cerrar-menu ">  
+        <div class="pt-1 text-right">
+          <div class="titulo-texto text-right" (click)="cerrarMenu()">{{ jugadorService.getNombreJugador() || '' }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="container"> 
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu" >
+          <a href="javascript:void(0)"  class="enlace-menu w-100" (click)="irInicio()">
+            Inicio
+          </a>
+        </div>
+      </div>
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu" >
+          <a href="javascript:void(0)"  class="enlace-menu w-100" (click)="visitarMiPerfil()">
+            Mi perfil
+          </a>
+        </div>
+      </div>
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu" >
+          <a href="javascript:void(0)"  class="enlace-menu w-100" (click)="irTableros()">
+            Mis tableros
+          </a>
+        </div>
+      </div>
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu" >
+          <a href="javascript:void(0)"  class="enlace-menu w-100" (click)="irPersonalizar()">
+            Personalizar
+          </a>
+        </div>
+      </div>
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu">
+          <a href="javascript:void(0)"  class="enlace-menu w-100"  (click)="obtenerMonedas()">
+            Obtener monedas 
+          </a>
+        </div>
+      </div> 
+      <div class="row  linea-fondo">
+        <div class="text-white opcion-menu">
+          <a href="javascript:void(0)"  class="enlace-menu w-100"  (click)="cupones()">
+            Cupones
+          </a>
+        </div>
+      </div> 
+    </div>
+</ion-content> 
+  <ion-footer class="ion-text-center">
+    <div class="row">
+      <div class="w-100 text-white opcion-menu-centrada">
+        <a href="javascript:void(0)"  class="enlace-menu w-100" *ngIf="juegoService.socketStatus"> 
+           Conectado  <i class="fas fa-circle text-success"></i>
+        </a> 
+        <a href="javascript:void(0)"  class="enlace-menu w-100" *ngIf="!juegoService.socketStatus"> 
+           Sin conexión <i class="fas fa-circle text-danger"></i>
+        </a> 
+      </div>
+    </div>
+
+    <div class="row linea-fondo"></div>
+    <div class="row linea-fondo">
+      <div class="w-100 text-white opcion-menu-centrada">
+        <a href="javascript:void(0)" (click)="cerrarSesion()" class="enlace-menu ">
+          Cerrar sesión
+        </a>
+      </div>
+    </div>
+    <div class="text-version">1.6</div>
+  </ion-footer>
+</ion-menu>

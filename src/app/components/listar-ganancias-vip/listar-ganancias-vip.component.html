@@ -1,0 +1,18 @@
+<h3 class="w-100 text-center">Ganancias</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Tirada</th>
+      <th>Ganancia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let ganancia of listaGanancias() "> 
+      <td>{{ ganancia.tirada }}</td>
+      <td>${{ (ganancia.montoTirada / ganadoresTirada( ganancia.tirada ).ganadores ).toFixed(2)  }} de ${{ ganancia.montoTirada.toFixed(2)  }}</td> 
+    </tr>
+    <tr *ngIf="listaGanancias().length == 0">
+      <td colspan="2">No has ganado</td>
+    </tr>
+  </tbody>
+</table> 

@@ -1,0 +1,50 @@
+.horizontal-grid {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  width: 100%;
+  overflow-x: auto; 
+}
+li{
+  display:inline-block;
+  width:35vh;
+  height: 50vh;
+  padding:5px 10px; 
+  border: 1px solid rgb(200, 200, 200);
+  text-align:center;
+  color:#000;
+  margin: 10px;;
+}
+.fondo-medio-azul{  
+  background: linear-gradient(0deg, #FFFFFF 50%, #00b7ff 50%);
+}
+.fondo-medio-verde{  
+  background: linear-gradient(0deg, #FFFFFF 50%, #00ff55 50%);
+}
+.fondo-medio-amarillo{  
+  background: linear-gradient(0deg, #FFFFFF 50%, #f7f300 50%);
+} 
+.fondo-medio-rojo{  
+  background: linear-gradient(0deg, #FFFFFF 50%, #f70000 50%);
+}
+
+.esquina-redonda{
+  border-radius: 15px;
+}
+.titulo-evento{
+  padding-top: 4vh;
+  font-size: 2.5vh;
+  line-height: 2.5vh;
+  color: #fff;
+  font-weight: bold;;
+}
+.imagen-evento{
+  padding-top: 5vh;
+  height: 28vh;
+  padding-bottom: 3vh;
+}
+.informes-evento{
+  padding-top: 1vh;   
+  font-size: 1.5vh;
+  color: rgb(160, 160, 160);
+}

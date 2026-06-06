@@ -1,0 +1,76 @@
+ion-content{
+  --background: #FFF;
+}
+.login-form{
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  background: #004383 url(../../assets/images/background/loteria.png) no-repeat center -8rem ;
+  /* ESQUINAS */
+  -webkit-border-bottom-right-radius: 20px;
+  -webkit-border-bottom-left-radius: 20px;
+  -moz-border-radius-bottomright: 20px;
+  -moz-border-radius-bottomleft: 20px;
+  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 20px; 
+
+}
+.upper-space{
+  height: 22rem;
+}
+input{
+  line-height: 2rem;
+  height: 2.8rem
+}
+.email-input{
+  margin-bottom: 1.5rem; 
+  background: #fff url(../../assets/icon/sobre.svg) no-repeat right .9rem center; 
+  background-size: 1.6rem;
+}
+.password-input{
+  background: #fff url(../../assets/icon/candado.svg) no-repeat right .9rem center;
+  background-size: 1.6rem;
+}
+.bottom-space{
+  height: 3rem;
+}
+.btn-ingresar{
+  background:   url() no-repeat center center;
+}
+.login-btn{
+  position: absolute; 
+  margin-left: auto;
+  margin-right: auto;
+  left: 0;
+  right: 0;
+  text-align: center;
+  margin-top: -30px;;
+}
+.sombra{ 
+  -webkit-box-shadow: 10px 10px 17px -9px rgba(0,0,0,0.38);
+  -moz-box-shadow: 10px 10px 17px -9px rgba(0,0,0,0.38);
+  box-shadow: 10px 10px 17px -9px rgba(0,0,0,0.38);
+}
+.circle-icon {  
+  font-size: 2rem;
+  border-radius: 50%;
+  border: 1px solid #004383;
+  color: #004383;
+  width: 4rem;
+  height: 4rem;
+  line-height: 4rem;
+}
+.blue-text{
+  color: #004383;
+}
+
+.corona-superior{
+  position:absolute; 
+  z-index: 2;  
+  width: 40%;
+  height: 80%;
+  background: url(../../assets/icon/corona.svg) no-repeat center center;
+  transform: rotate(30deg);
+  background-size: 20%;
+  top: -0.4rem;
+  right: 0.5rem;
+} 

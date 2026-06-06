@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="55" height="55" viewBox="0 0 55 55">
+  <defs>
+    <filter id="Elipse_3" x="0" y="0" width="55" height="55" filterUnits="userSpaceOnUse">
+      <feOffset dx="2" dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feFlood flood-opacity="0.188"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Grupo_2074" data-name="Grupo 2074" transform="translate(2.5 2.5)">
+    <g transform="matrix(1, 0, 0, 1, -2.5, -2.5)" filter="url(#Elipse_3)">
+      <g id="Elipse_3-2" data-name="Elipse 3" transform="translate(2.5 2.5)" fill="#fff" stroke="#064383" stroke-width="1">
+        <circle cx="23" cy="23" r="23" stroke="none"/>
+        <circle cx="23" cy="23" r="22.5" fill="none"/>
+      </g>
+    </g>
+    <path id="facebook" d="M128.734,4.8h3.6a.6.6,0,0,0,.6-.6V.6a.6.6,0,0,0-.6-.6h-3.6a6.608,6.608,0,0,0-6.6,6.6v4.2h-4.2a.6.6,0,0,0-.6.6V15a.6.6,0,0,0,.6.6h4.2V28.2a.6.6,0,0,0,.6.6h3.6a.6.6,0,0,0,.6-.6V15.6h4.2a.6.6,0,0,0,.569-.41l1.2-3.6a.6.6,0,0,0-.569-.79h-5.4V6.6A1.8,1.8,0,0,1,128.734,4.8Z" transform="translate(-102.333 11)" fill="#0084b2"/>
+    <path id="facebook-2" data-name="facebook" d="M128.734,4.8h3.6a.6.6,0,0,0,.6-.6V.6a.6.6,0,0,0-.6-.6h-3.6a6.608,6.608,0,0,0-6.6,6.6v4.2h-4.2a.6.6,0,0,0-.6.6V15a.6.6,0,0,0,.6.6h4.2V28.2a.6.6,0,0,0,.6.6h3.6a.6.6,0,0,0,.6-.6V15.6h4.2a.6.6,0,0,0,.569-.41l1.2-3.6a.6.6,0,0,0-.569-.79h-5.4V6.6A1.8,1.8,0,0,1,128.734,4.8Z" transform="translate(-103.333 10)" fill="#004383"/>
+  </g>
+</svg>

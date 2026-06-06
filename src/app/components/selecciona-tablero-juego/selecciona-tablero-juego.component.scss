@@ -1,0 +1,99 @@
+$color-principal:  #004383;  
+$altura-carta: 8vh;
+
+
+.img-nav-click{
+  padding-top: 0.25rem;
+  height: 2.5rem;
+  line-height: 2.5rem; 
+}
+
+.borrar-tablero{
+    position: relative !important;
+    float: right; 
+}
+.arriba-10{ 
+    position: relative !important;
+    margin-top: -3vh;
+}
+.titulo-tableros{ 
+  margin: 0; 
+  padding: 0; 
+  color: $color-principal;
+}
+.horizontal-grid {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+    overflow-x: auto; 
+  }
+  li{
+    display:inline-block;
+    width:35vh;
+    height: 45vh;
+    padding:5px 10px; 
+    border: 1px solid rgb(200, 200, 200);
+    text-align:center;
+    color:#000;
+    margin: 10px;;
+  }
+  .fondo-medio-azul{  
+    background: linear-gradient(0deg, #FFFFFF 50%, #00b7ff 50%);
+  }
+  .fondo-medio-verde{  
+    background: linear-gradient(0deg, #FFFFFF 50%, #00ff55 50%);
+  }
+  .fondo-medio-amarillo{  
+    background: linear-gradient(0deg, #FFFFFF 50%, #f7f300 50%);
+  } 
+  .fondo-medio-rojo{  
+    background: linear-gradient(0deg, #FFFFFF 50%, #f70000 50%);
+  }
+  
+  .esquina-redonda{
+    border-radius: 15px;
+  } 
+  .titulo-evento{
+    padding-top: 5vh;
+    font-size: 3vh;
+    color: #fff;
+    font-weight: bold;;
+  }
+  .imagen-evento{
+    padding-top: 5vh;
+    height: 32vh;
+    padding-bottom: 5vh;
+  }
+  .informes-evento{
+    padding-top: 4vh;   
+    font-size: 1.5vh;
+    color: rgb(160, 160, 160);
+  } 
+
+  /* ESPACIO TABLERO */
+  .imagen-carta{
+    height: $altura-carta;
+  }
+  .espacio-seleccion-tablero{
+    margin: 0 auto; 
+    padding: 0;
+    margin-top: 2.5vh;
+    margin-bottom: 2.5vh;
+  }
+
+  .tablero-activo{
+    position: relative;
+  }
+  .tablero-activo::after{  
+    background: url("../../../assets/images/SVG/bean.png"); 
+      content: ""; // ::before and ::after both require content
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: $altura-carta*(4/1.53);
+      height: $altura-carta*4;
+      background-image: linear-gradient(120deg, #252525, #3f4142);
+      opacity: .7;  
+      z-index: 100;
+  }

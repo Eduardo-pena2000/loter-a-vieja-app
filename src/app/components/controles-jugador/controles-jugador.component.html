@@ -1,0 +1,45 @@
+<div class="container">
+    <div class="row fondo-azul espacio-arriba-min">
+        <div class="col texto-superior" >
+            Modo de juego: 
+        </div>
+        <div class="col text-right texto-superior">  
+        {{ juegoService.nombreTiposJuegos }}
+        </div> 
+    </div>
+    <div class="row fondo-azul espacio-arriba">
+        <div class="col texto-superior">
+            Tiradas restantes: 
+        </div>
+        <div class="col text-right texto-superior">
+            {{ (juegoService.nombreNumeroJuegos - juegoService.numeroJuegoActual) }} de {{ juegoService.nombreNumeroJuegos }}
+        </div> 
+    </div> 
+    <div class="row fondo-azul espacio-arriba">
+        <div class="col texto-superior">
+            Tiempos: 
+        </div>
+        <div class="col  text-right texto-superior">
+            <span *ngIf="juegoService.valorTiempoJuego.valor < 0">Manual</span>
+            <span *ngIf="juegoService.valorTiempoJuego.valor > 0">{{ juegoService.valorTiempoJuego.valor }} Segundos</span> 
+        </div>  
+    </div>
+    <div class="row fondo-azul espacio-arriba">
+        <div class="col texto-superior">
+            Tipo sala: 
+        </div>
+        <div class="col  text-right texto-superior">
+            {{ juegoService.valorTipoSala.valor }} 
+        </div>  
+    </div> 
+    <div class="row fondo-azul">
+        <div class="col">
+            <div class="text-center carta-btn espacio-arriba">
+                <a (click)="cambiarEstatusJugador()"> 
+                    <img [src]="'../'+juegoService.valorEstatusJugador.img" alt="" title="" class="mandar_fondo btn_img_tablero-5" />
+                    <span class="centrar-padre-tablero-5 fuente-boton-pequena">{{ juegoService.valorEstatusJugador.valor }}</span>
+                </a>
+            </div> 
+        </div>
+    </div>
+</div>

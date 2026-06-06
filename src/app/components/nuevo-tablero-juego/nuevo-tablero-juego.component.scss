@@ -1,0 +1,57 @@
+$color-principal: #004383;
+$altura-carta: 7.5vh;
+
+.titulo-tableros{ 
+    margin: 0;
+    padding: 0; 
+    color: $color-principal;
+}
+
+.horizontal-grid {
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    width: 100%;
+    overflow-x: auto; 
+  }
+  .mensaje-seleccionar{ 
+    margin-top: 2vh;
+    height: $altura-carta + 2vh; 
+    line-height: $altura-carta + 2vh; 
+    text-align: center;
+  }
+  li{
+    display:inline-block; 
+    height: $altura-carta;
+    margin: 2vh 2vh; 
+    border: 1px solid rgb(200, 200, 200);
+    text-align:center;
+    color:#000;
+    height: $altura-carta;
+  }
+  .imagen-carta{
+    height: $altura-carta;
+  }
+  .espacio-carta{
+      border: 1px solid #CCC;
+  }
+  .espacio-carta-seleccionada{
+      border: 2px solid #f4f800;
+  }
+  .espacio-seleccion-tablero{
+      margin: 0 auto;
+      padding: 0; 
+  }
+  .fuente-boton-pequena{
+      font-size: 2vh!important;
+  }
+  
+  .carta-btn{
+      margin-top: 2vh;
+      height: 5vh;
+  }
+  .img-nav-click{
+    padding-top: 0.25rem;
+    height: 2.5rem;
+    line-height: 2.5rem; 
+  }

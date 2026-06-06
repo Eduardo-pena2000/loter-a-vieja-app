@@ -1,0 +1,101 @@
+<ion-content>
+  <div class='w-100 fondo-top'> 
+    <div class="parte-superior"> 
+      <div class='w-100' >  
+          <div class="container"> 
+            <div class="float-left ml-2 mt-2" > 
+              <img src="/assets/icon/back.svg" alt="" title="" class="img-nav" (click)="regresar()">
+            </div>
+            <div class="float-right mr-1">
+            </div>
+          </div> 
+      </div>
+    </div>
+    <div class="container parte-inferior mini-padding">
+      <div class="w-100 fondo-blanco">
+        <div class="container" *ngIf="paso == 'A'">
+          <div class="pt-2 text-center">
+            <h3 class="w-100 text-center">Ingresa tu correo</h3> 
+          </div>
+          <form
+          [formGroup]="recoverFormA"
+          (ngSubmit)="validarPasoA()">
+          
+              <div class="form-group"> 
+                <input type="text" name="email" class="form-control email-input" id="email" placeholder="E-mail"  
+                [ngClass]="{'border border-danger text-danger': campoNoValidoA('email')}"
+                formControlName="email"> 
+              </div>
+              <div class="text-center login-btn">
+                <a (click)="validarPasoA()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_ingresar"/><span class="centrar-padre fuente-boton">SIGUIENTE</span>
+                </a>
+              </div> 
+                
+          </form> 
+        </div>
+        <div class="container" *ngIf="paso == 'B'">
+          <div class="pt-2 text-center">
+            <h3 class="w-100 text-center">¡SE TE ENVIÓ UN TOKEN!</h3> 
+            <h3 class="w-100 text-center">Ingresa el token</h3> 
+          </div>
+          <form
+          [formGroup]="recoverFormB"
+          (ngSubmit)="validarPasoB()">
+          
+              <div class="form-group"> 
+                <input type="text" name="token" class="form-control password-input" id="token" placeholder="Token"  
+                [ngClass]="{'border border-danger text-danger': campoNoValidoB('token')}"
+                formControlName="token"> 
+                <p *ngIf="campoNoValidoB('token') || !tokenValido" class="text-danger error">* Este no es un token válido</p>
+              </div>
+              <div class="text-center login-btn">
+                <a (click)="validarPasoB()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_ingresar"/><span class="centrar-padre fuente-boton">SIGUIENTE</span>
+                </a>
+              </div> 
+                
+          </form> 
+        </div>
+        <div class="container" *ngIf="paso == 'C'">
+          <div class="pt-2 text-center">
+            <h3 class="w-100 text-center">¡Actualiza tu contraseña!</h3>
+          </div>
+          <form
+          [formGroup]="recoverFormC"
+          (ngSubmit)="validarPasoC()">
+          
+          <div class="form-group"> 
+            <input type="password" name="password" class="form-control password-input" id="password" placeholder="Password"  
+            [ngClass]="{'border border-danger text-danger': campoNoValidoC('password')}"
+            formControlName="password"> 
+            <p *ngIf="campoNoValidoC('password')" class="text-danger error">* La contraseña debe ser de al menos 5 dígitos</p>
+          </div>
+          <div class="form-group"> 
+            <input type="password" name="password2" class="form-control password-input" id="password2" placeholder="Repite tu password"  
+            [ngClass]="{'border border-danger text-danger': campoNoValidoC('password2')}"
+            formControlName="password2"> 
+            <p *ngIf="campoNoValidoC('password2')" class="text-danger error">* Las contraseñas deben coincidir</p>
+          </div>
+              <div class="text-center login-btn">
+                <a (click)="validarPasoC()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_ingresar"/><span class="centrar-padre fuente-boton">SIGUIENTE</span>
+                </a>
+              </div> 
+                
+          </form> 
+        </div>
+        <div class="" *ngIf="paso == 'D'">
+          <div class="pt-2 text-center">
+            <h3 class="w-100 text-center">¡Cambio de password exitoso!</h3>
+            <div class="text-center login-btn">
+              <a (click)="validarPasoD()">
+                <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_ingresar"/><span class="centrar-padre fuente-boton">LOGIN</span>
+              </a>
+            </div> 
+          </div>
+        </div>
+      </div> 
+    </div>
+  </div>
+</ion-content> 

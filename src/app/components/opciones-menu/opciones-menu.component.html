@@ -1,0 +1,64 @@
+
+  <div class="row " *ngIf="juegoService.esHost()">
+      
+    <div class="col-12 text-right">   
+        <div class="text-center carta-btn espacio-abajo">
+            <a (click)="iniciarJuego()">
+                <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero-5" />
+                <span class="centrar-padre-tablero-5 fuente-boton-pequena">
+                    Iniciar Juego
+                </span>
+            </a>
+        </div> 
+        <div >&nbsp;</div>
+    </div>     
+      <div class="col-6  text-right">  
+          <div class="text-center carta-btn espacio-arriba">
+              <div class="texto-negro">Tipo de sala:</div>
+              <a (click)="cambiarTipoSala()"> 
+                  <img [src]="'../'+juegoService.valorTipoSala.img" alt="" title="" class="mandar_fondo btn_img_tablero-5" />
+                  <span class="centrar-padre-tablero-5 fuente-boton-pequena">{{ juegoService.valorTipoSala.valor }}</span>
+              </a>
+          </div> 
+      </div> 
+
+      <div class="col-6 text-right">  
+          <div class="text-center carta-btn espacio-arriba">
+              <div class="texto-negro">Tiempo carta:</div>
+              <a (click)="openSelectTiempo()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero-5" />
+                  <span class="centrar-padre-tablero-5 fuente-boton-pequena" *ngIf="juegoService.valorTiempoJuego.valor > 0">
+                      {{ juegoService.valorTiempoJuego.valor }} Segundos
+                    </span>
+                  <span class="centrar-padre-tablero-5 fuente-boton-pequena" *ngIf="juegoService.valorTiempoJuego.valor < 0">
+                      Manual
+                    </span>
+              </a>
+          </div> 
+      </div>
+      <div class="col-6 text-right">  
+          
+          <div class="text-center carta-btn espacio-arriba">
+              <div class="texto-negro">Tipo de juego:</div>
+              <a (click)="openSelect()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero-5" />
+                  <span class="centrar-padre-tablero-5 fuente-boton-pequena">
+                      {{ juegoService.nombreTiposJuegos }}
+                  </span>
+              </a>
+          </div> 
+      </div> 
+      
+      
+  </div>
+
+  <app-personalizar></app-personalizar>
+
+    <ion-select   interface="ion-popover" (ionChange)='cambiarTipoJuego($event)'  #selectTipoJuego [hidden]='true' >
+      <ion-label class="texto-negro">Tipo de juego</ion-label> 
+        <ion-select-option value="{{ tipoJuego.idTipo }}" *ngFor="let tipoJuego of juegoService.tiposJuego" >{{ tipoJuego.nombre }}</ion-select-option> 
+    </ion-select>
+     <ion-select   interface="ion-popover" (ionChange)='cambiarTiempoJuego($event)'  #selectTiempo [hidden]='true' >
+        <ion-label class="texto-negro">Tiempo de carta</ion-label>
+        <ion-select-option value="{{ tiempoJuego.idTiempo }}" *ngFor="let tiempoJuego of juegoService.segundosJuegos" ><span *ngIf="tiempoJuego.valor > 0">{{ tiempoJuego.valor }} Segundos</span><span *ngIf="tiempoJuego.valor < 0">Manual</span></ion-select-option> 
+    </ion-select>

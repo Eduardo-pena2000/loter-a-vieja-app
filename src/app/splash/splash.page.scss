@@ -1,0 +1,31 @@
+$color-principal: #004383;
+
+ion-content{
+    --background-color: $color-principal;
+    height: 100%;
+    width: 100%;
+}
+.cover{
+    height: 100%;
+    width: 100%;
+    background: url('/assets/images/background/sin-logo-v.png')  no-repeat top center;
+    background-size: cover;
+}
+.splash{    
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 35%;
+    max-width: 350px;
+    margin: 0 auto; 
+    text-align: center;
+}
+.centrar-gif{
+    width: 350px;
+    img{
+        position: relative;
+        left: -15px;
+    }
+}

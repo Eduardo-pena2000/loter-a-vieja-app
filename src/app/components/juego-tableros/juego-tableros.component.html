@@ -1,0 +1,250 @@
+<div class="container">   
+  <div class="row"> 
+    <div class="col-12 text-center mt-5" *ngIf="tableros.length == 0">
+      No hay tableros seleccionados. Por favor seleccionalos de tu lista.
+    </div> 
+    <ion-slides pager="true" [options]="slideOpts">
+      <ion-slide *ngFor="let noPagina of arregloPaginas" >  
+        <div class="row" style="margin-top: 2vh;"> 
+          <img src="../../../assets/images/SVG/hand.png" #myImage class="ocultar" style="display: none"/> 
+          <div 
+          style="margin-bottom: 2vh;"  
+          *ngFor="let tablero of tablerosListar(noPagina); index as i"
+          [ngClass]="{
+            ' una-columna ' : tableros.length == 1,
+            ' dos-columna ' : tableros.length == 2,
+            ' tres-columna ' : tableros.length == 3,
+            ' cuatro-columna ' : tableros.length >= 4,
+            ' col-12 ': ( tableros.length - 1 == (i + valorBasePagina()) ) && tableros.length % 2 != 0,
+            ' col-6 ' : ( tableros.length - 1 != (i + valorBasePagina()) ) || tableros.length % 2 == 0
+          }"
+          class="text-center mp-0">
+            <table 
+            class="espacio-seleccion-tablero" 
+            [ngClass]="{ 
+              ' primer-izq': calculaPosicionTablero(i ) == 'izq', 
+              ' primer-cen':  calculaPosicionTablero(i ) == 'cen',
+              ' primer-der':  calculaPosicionTablero(i ) == 'der'
+            }"
+            >
+              <tr>
+                <td [ngClass]="{ 
+                        'carta-seleccionada-tapa' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'tapa' ) ,
+                        'carta-seleccionada-frijol' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'frijol' ) , 
+                        'carta-seleccionada-f1peso' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'f1peso' ) , 
+                        'carta-seleccionada-f5pesos' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'f5pesos' ) , 
+                        'carta-seleccionada-f50c' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'f50c' ) , 
+                        'carta-seleccionada-garza' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'garza' ) , 
+                        'carta-seleccionada-frijolAzul' : (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[0] ) && jugadorService.figura == 'frijolAzul' ) , 
+                        'carta-bloqueada' : juegoService.bloquearPosicionCarta(0) 
+                      }"> 
+                      <div class="manita carta-0-{{ tablero.idTablero }}  "></div> 
+                      <img src="/assets/figuras/{{ tablero.cartas[0] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 0)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[1] ) && jugadorService.figura == 'frijolAzul'  ), 
+                        'carta-bloqueada' : juegoService.bloquearPosicionCarta(1) }">
+                  
+                        <div class="manita carta-1-{{ tablero.idTablero }}  "  style="left: 25%;"></div>
+                        <img src="/assets/figuras/{{ tablero.cartas[1] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 1)">
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[2] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(2) }">
+                  <div class="manita carta-2-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[2] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 2)">
+                </td><!-- juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] )  -->
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[3] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(3) 
+                }">
+                  <div class="manita carta-3-{{ tablero.idTablero }}  " ></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[3] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 3)">
+                </td>
+
+              </tr>  
+              <tr>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[4] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(4) }">
+                  <div class="manita carta-4-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[4] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 4)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[5] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(5) 
+                }"> 
+                <div class="manita carta-5-{{ tablero.idTablero }}  "></div>
+                <img src="/assets/figuras/{{ tablero.cartas[5] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 5)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[6] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(6) 
+                }">
+                <div class="manita carta-6-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[6] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 6)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[7] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(7) }">
+                  
+                  <div class="manita carta-7-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[7] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 7)" >
+                </td>
+              </tr>
+              <tr>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[8] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(8) 
+                }">
+                  
+                <div class="manita carta-8-{{ tablero.idTablero }}  "></div>
+                <img src="/assets/figuras/{{ tablero.cartas[8] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 8)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[9] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(9) 
+                }">
+                  
+                <div class="manita carta-9-{{ tablero.idTablero }}  "></div>
+                <img src="/assets/figuras/{{ tablero.cartas[9] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 9)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[10] ) && jugadorService.figura == 'frijolAzul'  ),
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(10) 
+                }">  
+                  <div class="manita carta-10-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[10] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 10)" >
+                </td>
+                <td  [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[11] ) && jugadorService.figura == 'frijolAzul'  ), 
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(11) 
+                }"> 
+                  <div class="manita carta-11-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[11] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 11)" >
+                </td>
+              </tr>
+              <tr>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[12] ) && jugadorService.figura == 'frijolAzul'  ),
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(12) 
+                }"> 
+                  <div class="manita carta-12-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[12] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 12)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[13] ) && jugadorService.figura == 'frijolAzul'  ),
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(13) }"> 
+                  <div class="manita carta-13-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[13] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 13)" >
+                </td>
+                <td [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[14] ) && jugadorService.figura == 'frijolAzul'  ),
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(14) }">
+                  <div class="manita carta-14-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[14] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 14)" >
+                </td>
+                <td  [ngClass]="{ 
+                  'carta-seleccionada-tapa': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'tapa'  ), 
+                  'carta-seleccionada-frijol': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'frijol'  ), 
+                  'carta-seleccionada-f1peso': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'f1peso'  ), 
+                  'carta-seleccionada-f5pesos': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'f5pesos'  ), 
+                  'carta-seleccionada-f50c': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'f50c'  ), 
+                  'carta-seleccionada-garza': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'garza'  ), 
+                  'carta-seleccionada-frijolAzul': (juegoService.validaCartaTablero( tablero.idTablero, tablero.cartas[15] ) && jugadorService.figura == 'frijolAzul'  ),
+                  'carta-bloqueada' : juegoService.bloquearPosicionCarta(15) }"> 
+                  <div class="manita carta-15-{{ tablero.idTablero }}  "></div>
+                  <img src="/assets/figuras/{{ tablero.cartas[15] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" (click)="clickCarta(tablero, 15)" >
+                </td>
+              </tr>
+            </table>
+          </div> 
+        </div>
+      </ion-slide>
+    </ion-slides>
+  </div>  
+</div> 

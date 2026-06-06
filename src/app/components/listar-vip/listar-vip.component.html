@@ -1,0 +1,22 @@
+  <ul class="horizontal-grid ">
+    <li *ngFor="let evento of listaEventosVIP" class="fondo-medio-azul esquina-redonda sombra2" (click)="ingresarPartida( evento.idPartida )"> 
+        <div class="text-center titulo-evento">
+          {{ evento.nombre }}<br/>
+          {{ evento.fecha | date: 'dd/MM/yyyy' }}<br/> {{ evento.fecha | date: 'HH:mm' }}
+        </div>
+        <div>
+          <img src="/assets/images/SVG/cartas1.svg" class="imagen-evento"/> 
+        </div> 
+        <div class="text-center informes-evento">
+          Apuesta desde ${{ evento.costo.toFixed(2) }}<br/>
+          Acumulado: ${{ (evento.costo * evento.inscritos.length * (100 - evento.porcentaje )/100 ).toFixed(2) }}
+
+          <div *ngIf="enListaVIP(evento.inscritos)"><i class="fas fa-circle text-success"></i> Inscrito </div>
+          <div *ngIf="!enListaVIP(evento.inscritos)"><i class="fas fa-circle text-danger"></i> No inscrito </div>
+          
+        </div> 
+    </li> 
+  </ul> 
+  <div class="mt-5 texto-negro text-center" *ngIf="listaEventosVIP.length == 0">
+    No hay juegos VIP programados en este momento.
+  </div>

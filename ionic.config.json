@@ -1,0 +1,7 @@
+{
+  "name": "Loteria La Garza",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

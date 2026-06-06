@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="414" height="22" viewBox="0 0 414 22">
+  <defs>
+    <radialGradient id="radial-gradient" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#0084b2"/>
+      <stop offset="0.567" stop-color="#004383"/>
+      <stop offset="1" stop-color="#004383"/>
+    </radialGradient>
+  </defs>
+  <g id="Grupo_2089" data-name="Grupo 2089" transform="translate(-10402 2287)">
+    <path id="Rectángulo_615" data-name="Rectángulo 615" d="M13,0H401a13,13,0,0,1,13,13v9a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V13A13,13,0,0,1,13,0Z" transform="translate(10402 -2287)" fill="url(#radial-gradient)"/>
+  </g>
+</svg>

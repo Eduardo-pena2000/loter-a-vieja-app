@@ -1,0 +1,38 @@
+.fondo-ganaste{
+    background: url(../../../assets/images/background/sin-logo-v.png) no-repeat center center ;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    font-size: 5vh;
+} 
+.fondo-giro{
+    width: 100%;
+    min-height: 100vh;
+    background: url(../../../assets/images/SVG/giro.png) no-repeat center center ;
+    background-size: cover ;
+    animation: rotation 2s infinite linear;
+}
+.cerrar{
+    height: 6vh;
+    float: right;
+    margin-top: 3vh;
+    margin-right: 3vh;
+}
+.texto-ganaste{
+    width: 100%;
+    text-align: center;
+}
+.imagen-victoria{
+    padding-top: 35vh;
+    text-align: center;
+    img{
+        margin: 0 auto;
+        padding: 0;
+        max-height: 20vh;
+    }
+}
+.texto-ganaste{
+    padding-top: 5vh;
+    font-size: 5vh;
+}

@@ -1,0 +1,24 @@
+<div class="h-100">  
+  <div class="container "> 
+    <div class="row">
+      <div class="col"> 
+        <h3 class="mp-0 texto-azul text-center" *ngIf="juegoService.idSala.length < 8">Jugadores  ({{ juegoService.noJugadoresSala }} de 10)</h3> 
+        <h3 class="mp-0 texto-azul text-center" *ngIf="juegoService.idSala.length >= 8">{{ juegoService.noJugadoresSala }} jugadores conectados</h3> 
+      </div>
+    </div> 
+    <div class="row mt-2 texto-negro" *ngFor=" let jugador of juegoService.jugadoresSala ">
+      <div class="col" (click)="abrirExpulsar( jugador.idSocket, jugador.nombre )">{{ jugador.nombre }}</div>
+      <div class="col text-right overflow-auto" *ngIf="juegoService.idHost == jugador.idSocket" >Administrador</div>  
+      <div class="col text-right" *ngIf="juegoService.idHost != jugador.idSocket && juegoService.idHost != jugador.idSocket">{{  jugador.estatusJugador == 'A' ? 'No estoy listo' : 'Estoy listo'  }}</div>
+    </div> 
+
+    
+    <div class="text-center carta-btn mt-3 mb-3" *ngIf="tipoJugadores == 'A'">
+      <div class="text-center">
+        <a (click)="iniciarJuego()">
+            <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero-5" /><span class="centrar-padre-tablero-5 fuente-boton-pequena">Iniciar Juego</span>
+        </a>
+      </div>
+    </div> 
+  </div>
+</div>

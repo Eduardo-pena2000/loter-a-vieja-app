@@ -1,0 +1,44 @@
+<ion-content> 
+  <div class="bottomTipoJuego" *ngIf="juegoService.estatusActualJugador_juego  == 1 ">{{ juegoService.nombreTiposJuegos }}</div>
+  <div class='w-100 fondo-top-t3'> 
+    <div class="parte-superior-t2">  
+        <div class='w-100' >
+            <div class="nav-bar overflow-hidden">
+                <div class="container"> 
+                    <div class="float-left ml-1 "> 
+                        <img src="/assets/icon/cross.svg" alt="" title="" class="img-nav" (click)="salir()"> 
+                    </div> 
+                    <div class="float-right mr-1 texto-codigo"  *ngIf="true">
+                        Código de sala: <b>{{ juegoService.idSala }}</b>
+                    </div> 
+                </div>
+            </div>
+        </div>  
+        <div class="container">
+            <div class="w-100 espacio-arriba">&nbsp;</div>
+            <div class="row fondo-azul espacio-arriba-min">
+                <div class="col-8 texto-superior" >
+                    Tableros Disponbiles: 
+                </div>
+                <div class="col-4 text-right texto-superior">  
+                    {{ juegoService.getTablerosDisponibles() }}
+                </div> 
+            </div>
+            <div class="w-100 espacio-arriba">&nbsp;</div>
+            <div class="row fondo-azul ">
+                <div class="col-8 texto-superior" >
+                    Tableros seleccionados: 
+                </div>
+                <div class="col-4 text-right texto-superior">  
+                    {{ juegoService.tablerosService.getTablerosActivos().length }}
+                </div> 
+            </div>
+          </div>
+    </div>
+  </div>   
+  <div class="w-100 espacio-arriba">&nbsp;</div>
+    <app-tableros-juego             *ngIf="mostrar == 'tableros'"           (evento)="cambiarVentanaF($event)" class="h-100"></app-tableros-juego>
+    <app-nuevo-tablero-juego        *ngIf="mostrar == 'nuevo-tablero'"      (evento)="cambiarVentanaF($event)" class="h-100"></app-nuevo-tablero-juego>
+    <app-selecciona-tablero-juego   *ngIf="mostrar == 'selecciona-tablero'" (evento)="cambiarVentanaF($event)" class="h-100"></app-selecciona-tablero-juego>
+        
+</ion-content>

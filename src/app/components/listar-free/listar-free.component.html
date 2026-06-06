@@ -1,0 +1,16 @@
+<ul class="horizontal-grid ">
+  <li *ngFor="let evento of partidasService.partidasFree" class="fondo-medio-azul esquina-redonda sombra2" (click)="ingresarPartida(evento.idPartida)"> 
+      <div class="text-center titulo-evento">{{ juegoService.getNombreTipoJuegos( evento.tipoJuego) }}
+        <br/>{{ juegoService.getNombreTiempoJuego( evento.tiempoCarta) }}
+      </div>
+      <div>
+        <img src="/assets/images/SVG/cartas1.svg" class="imagen-evento"/> 
+      </div> 
+      <div class="text-center informes-evento">
+        {{ nombreHost(evento) }}
+      </div> 
+  </li>  
+</ul>  
+<div class="mt-5 text-center texto-negro" *ngIf="partidasService.partidasFree.length == 0">
+  No hay partidas en este momento.
+</div>

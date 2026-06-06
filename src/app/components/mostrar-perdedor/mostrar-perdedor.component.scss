@@ -1,0 +1,63 @@
+.fondo-ganaste{
+    background: url(../../../assets/images/background/sin-logo-v.png) no-repeat center center ;
+    background-size: cover;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100%!important;
+    color: #fff;
+    font-size: 5vh;
+} 
+.fondo-giro{
+    width: 100%;
+    height: 100%!important;
+    background: url(../../../assets/images/SVG/giro.png) no-repeat center center ;
+    background-size: cover ;
+    background-attachment: fixed;
+    animation: rotation 2s infinite linear;
+}
+.cerrar{
+    height: 6vh;
+    float: right;
+    margin-top: 3vh;
+    margin-right: 3vh;
+} 
+.texto-perdiste{
+    width: 100%;
+    text-align: center;
+    padding-top: 15vh; 
+    font-size: 5vh;
+}
+.imagen-tablero, .carta-ganador{
+    height: 7vh !important;
+}
+.imagen-tablero{
+    position: relative;
+}
+.ganada{
+    position: relative; 
+  }
+.ganada::before{  
+    content: ""; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; 
+    background-image: linear-gradient(120deg, #1b1b1b, #181818);
+    opacity: .5;  
+    z-index: 100;
+}
+.tablero-ganador{
+    border-spacing: 0;
+    border-collapse: separate;
+    padding: 0;
+    margin: 0 auto; 
+    height: 28vh;
+}
+td { 
+    padding: 0px;
+    line-height: 0;
+}
+tr{
+    line-height: 0;
+}

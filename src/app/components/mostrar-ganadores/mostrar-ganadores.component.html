@@ -1,0 +1,51 @@
+<ion-content> 
+  <div class="fondo-ganaste">
+    <div class="fondo-giro">
+      <div class="container overflow-auto">
+      <img src="../../../assets/icon/cross.svg" title="" name="" class="cerrar" (click)="cerrarModal()" />
+       
+      <div class="text-center w-100">
+        <h3 class="text-center w-100">Los ganadores fueron</h3>
+      </div>
+      <div *ngFor="let ganador of ganadores" class="text-center">
+        <h3>{{ ganador.nombre }}</h3>
+        <h5>Tirada: {{ ganador.tirada }}</h5>
+         <table class="tablero-ganador">
+                            <tr>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('0') }"><img [src]=" '/assets/figuras/' + ganador.tablero[0] + '.jpg'" class="imagen-tablero mp-0" /></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('1') }"><img [src]=" '/assets/figuras/' + ganador.tablero[1] + '.jpg'" class="imagen-tablero mp-0" /></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('2') }"><img [src]=" '/assets/figuras/' + ganador.tablero[2] + '.jpg'" class="imagen-tablero mp-0" /></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('3') }"><img [src]=" '/assets/figuras/' + ganador.tablero[3] + '.jpg'" class="imagen-tablero mp-0" /></td>
+                            </tr>
+                            <tr>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('4') }"><img [src]=" '/assets/figuras/' + ganador.tablero[4] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('5') }"><img [src]=" '/assets/figuras/' + ganador.tablero[5] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('6') }"><img [src]=" '/assets/figuras/' + ganador.tablero[6] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('7') }"><img [src]=" '/assets/figuras/' + ganador.tablero[7] + '.jpg'" class="imagen-tablero"/></td>
+                            </tr>
+                            <tr>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('8') }"><img [src]=" '/assets/figuras/' + ganador.tablero[8] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('9') }"><img [src]=" '/assets/figuras/' + ganador.tablero[9] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('10') }"><img [src]=" '/assets/figuras/' + ganador.tablero[10] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('11') }"><img [src]=" '/assets/figuras/' + ganador.tablero[11] + '.jpg'" class="imagen-tablero"/></td>
+                            </tr>
+                            <tr>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('12') }"><img [src]=" '/assets/figuras/' + ganador.tablero[12] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('13') }"><img [src]=" '/assets/figuras/' + ganador.tablero[13] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('14') }"><img [src]=" '/assets/figuras/' + ganador.tablero[14] + '.jpg'" class="imagen-tablero"/></td>
+                                <td class="carta-ganador" [ngClass]="{'ganada' : !ganador.cartasGanadoras.includes('15') }"><img [src]=" '/assets/figuras/' + ganador.tablero[15] + '.jpg'" class="imagen-tablero"/></td>
+                            </tr>
+                        </table>
+          </div> 
+          <div class="row">
+            <div class="col-12 pb-2">
+              <button type="button" class="btn btn-primary btn-large w-100" (click)="seleccion('de-nuevo')">Jugar de nuevo</button>
+            </div>
+            <div class="col-12 pb-2">
+              <button type="button" class="btn btn-secondary btn-large w-100" (click)="seleccion('salir')">Salir</button>
+            </div>
+          </div> 
+      </div>
+    </div>
+  </div>
+</ion-content> 

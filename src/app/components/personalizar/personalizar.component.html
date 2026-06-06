@@ -1,0 +1,93 @@
+
+
+          <div class="w-100">
+            <h3 class="text-center pt-3 texto-negro">Elige tu audio</h3>
+          </div>
+          <ion-segment (ionChange)="cambiarAudio($event)" [(ngModel)]="audio" class="texto-negro">
+            <ion-segment-button value="mujer">
+              <ion-label>Mujer</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="mujer2">
+              <ion-label>Mujer 2</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="hombre">
+              <ion-label>Hombre</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+          <div class="w-100">
+            <h3 class="text-center pt-3 texto-negro">Elige tu figura</h3>
+          </div>
+          <div class="row" >
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'tapa' }"
+            (click)="marcarFigura('tapa')">
+              <div  class="text-center">
+                <img src="../../assets/images/SVG/tapa.svg" alt="" title=""/>
+              </div>
+              <div  class="text-center texto-negro">
+                Tapa
+              </div> 
+            </div>
+
+            
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'f1peso' }"
+            (click)="marcarFigura('f1peso')">
+              <div class="text-center" >
+                <img src="../../assets/images/SVG/1peso.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                1 peso
+              </div> 
+            </div>
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'f5pesos' }"
+            (click)="marcarFigura('f5pesos')">
+              <div class="text-center">
+                <img src="../../assets/images/SVG/5pesos.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                5 pesos
+              </div> 
+            </div>
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'f50c' }"
+            (click)="marcarFigura('f50c')">
+              <div class="text-center">
+                <img src="../../assets/images/SVG/50c.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                50 centavos
+              </div> 
+            </div>
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'garza' }"
+            (click)="marcarFigura('garza')">
+              <div class="text-center">
+                <img src="../../assets/images/SVG/garza.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                Garza
+              </div> 
+            </div>
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'frijol' }"
+            (click)="marcarFigura('frijol')">
+              <div class="text-center">
+                <img src="../../assets/images/SVG/frijol.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                Frijol
+              </div> 
+            </div>
+            <div class="col-6 pt-3 pb-3" 
+            [ngClass]="{  'carta-seleccionada':  jugadorService.figura == 'frijolAzul' }"
+            (click)="marcarFigura('frijolAzul')">
+              <div class="text-center">
+                <img src="../../assets/images/SVG/frijolAzul.svg" alt="" title=""/>
+              </div>
+              <div class="text-center texto-negro">
+                Frijol azul
+              </div> 
+            </div>
+          </div>

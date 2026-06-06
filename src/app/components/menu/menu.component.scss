@@ -1,0 +1,54 @@
+.fondo-menu{ 
+    --background: #004383;
+}
+.cerrar-menu{
+    height: 2rem;
+    width: 100%;
+}
+.titulo-texto{
+    font-size: 2rem;
+    color: #FFF;
+}
+.text-version{
+    font-size: .8rem;
+    color: #fff;
+}
+ion-menu{
+    z-index: 1000;
+}
+
+.menu-superior{
+    height: 9rem;
+    overflow: hidden;
+}
+
+.linea-fondo{
+    font-size: 1px;
+    border-bottom: 1px solid rgba(220, 220, 220, 0.2);
+}
+.opcion-menu{
+    color: #fff;
+    font-size: 1rem;
+    margin-left: 3vh;
+    line-height: 3rem;
+    height: 3rem;
+}
+.opcion-menu-centrada{
+    color: #fff;
+    font-size: 1rem; 
+    line-height: 3rem;
+    height: 3rem;
+    text-align: center;
+}
+.opcion-menu-derecha{
+    width: 100%;
+    color: #fff;
+    font-size: 1rem; 
+    line-height: 3rem;
+    margin-right: 3vh;
+    height: 3rem;
+    text-align: right;
+}
+.enlace-menu{
+    color: #FFF;
+}

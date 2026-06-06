@@ -1,0 +1,38 @@
+<ion-content>
+  <div class='w-100 fondo-top'> 
+    <div class="parte-superior-t2"> 
+      <div class='w-100' >
+        <div class="nav-bar ">
+          <div class="container"> 
+            <div class="float-left ml-1 img-nav-spc"> 
+               <div class="score-text">{{ jugadorService.getMonedasJugador().toFixed(1) }}</div>
+            </div>
+            <div class="float-right mr-1">
+              <img src="/assets/icon/menu.svg" alt="" title="" class="img-nav" (click)="showMenu()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container parte-inferior-t2 mini-padding"> 
+      <div class="w-100 fondo-blanco">
+
+
+        <div class="container login-form  ">
+          <div class=" pt-3">
+            <form class="pt-5"> 
+              <div class="text-center login-btn">
+                <a href="javascript:void(0)" (click)="dameMonedas()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_ingresar"/><span class="centrar-padre fuente-boton">DAME MONEDAS</span>
+                </a>
+              </div>
+            </form>
+          </div> 
+      
+            </div>
+
+
+      </div> 
+    </div>
+  </div>
+</ion-content> 

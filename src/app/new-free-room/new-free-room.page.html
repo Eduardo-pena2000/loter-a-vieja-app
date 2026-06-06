@@ -1,0 +1,59 @@
+<ion-content>
+    <div class="bottomTipoJuego" *ngIf="juegoService.estatusActualJugador_juego  == 1 ">{{ juegoService.nombreTiposJuegos }}</div>
+    <div class='w-100 fondo-top-t3'> 
+        <div class="parte-superior-t2">  
+            <div class='w-100' >
+                <div class="nav-bar overflow-hidden">
+                    <div class="container"> 
+                        <div class="float-left ml-1 "> 
+                            <img src="/assets/icon/cross.svg" alt="" title="" class="img-nav" (click)="presentarAlertaSalir()"> 
+                        </div>
+                        <div class="float-left ml-3 img-nav-spc"> 
+                            <div class="score-text">{{ jugadorService.getMonedasJugador().toFixed(1) }}</div>
+                        </div>
+                        <div class="float-right mr-1 texto-codigo"  *ngIf="true">
+                            Código de sala: <b>{{ juegoService.idSala }}</b>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div> 
+            <app-controles-admin        *ngIf="juegoService.estatusActualJugador_juego  == 0 "></app-controles-admin>
+            <app-controles-juego-admin  *ngIf="juegoService.estatusActualJugador_juego  == 1 "></app-controles-juego-admin>
+        </div>
+        <div class="parte-inferior-t2 mini-padding " *ngIf="juegoService.estatusActualJugador_juego == 1">
+            <app-juego-tableros (evento)="cambiarVentanaF($event)" class="h-100"></app-juego-tableros> 
+        </div>
+        <!-- Nueva insercion -->
+ 
+    <div class="boton-superior-2"                       *ngIf="juegoService.estatusActualJugador_juego == 0"></div> 
+    <div class="container parte-inferior mini-padding"  *ngIf="juegoService.estatusActualJugador_juego == 0">
+        <div class="row flotar-arriba-2 espacio-mini-padding">
+            <div class="col mp-0">
+            <div class="boton-superior-2 bordes-superiores text-center" 
+            [ngClass]=" opcionActiva == 'juego' ? 'fondo-blanco' : 'fondo-azul'" 
+            (click)="activar('juego')">Juego</div>
+            </div> 
+            <div class="col mp-0">
+            <div class="boton-superior bordes-superiores text-center" 
+            [ngClass]=" opcionActiva == 'tableros' ? 'fondo-blanco' : 'fondo-azul'" 
+            (click)="activar('tableros')">Tableros</div>
+            </div>
+            <div class="col mp-0">
+            <div class="boton-superior bordes-superiores text-center" 
+            [ngClass]=" opcionActiva == 'opciones' ? 'fondo-blanco' : 'fondo-azul'" 
+            (click)="activar('opciones')">Opciones</div>
+            </div>
+        </div>    
+    
+        <app-jugadores-sala             *ngIf="opcionActiva == 'juego' && juegoService.estatusActualJugador_juego == 0    && mostrar == 'jugadores'"          (evento)="cambiarVentanaF($event)" class="h-100" tipoJugadores="A"></app-jugadores-sala>
+        <app-tableros-juego             *ngIf="opcionActiva == 'tableros' && juegoService.estatusActualJugador_juego == 0 && mostrar == 'tableros'"           (evento)="cambiarVentanaF($event)" class="h-100"></app-tableros-juego>
+        <app-nuevo-tablero-juego        *ngIf="opcionActiva == 'tableros' && juegoService.estatusActualJugador_juego == 0 && mostrar == 'nuevo-tablero'"      (evento)="cambiarVentanaF($event)" class="h-100"></app-nuevo-tablero-juego>
+        <app-selecciona-tablero-juego   *ngIf="opcionActiva == 'tableros' && juegoService.estatusActualJugador_juego == 0 && mostrar == 'selecciona-tablero'" (evento)="cambiarVentanaF($event)" class="h-100"></app-selecciona-tablero-juego>
+         
+        <app-opciones-menu *ngIf="opcionActiva == 'opciones'"></app-opciones-menu>  
+      </div>  
+        <!-- Vieja insercion -->
+    </div>
+    
+</ion-content> 

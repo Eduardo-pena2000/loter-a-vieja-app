@@ -1,0 +1,39 @@
+<ion-content>
+  <div class='w-100 fondo-top'> 
+    <div class="parte-superior-t2"> 
+      <div class='w-100' >
+        <div class="nav-bar ">
+          <div class="container"> 
+            <div class="float-left ml-1 img-nav-spc"> 
+               <div class="score-text">{{ jugadorService.getMonedasJugador().toFixed(1) }}</div>
+            </div>
+            <div class="float-right mr-1">
+              <img src="/assets/icon/menu.svg" alt="" title="" class="img-nav" (click)="showMenu()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container parte-inferior-t2 mini-padding"> 
+    
+      &nbsp;
+<div class="container "> 
+  <div clas=""> <!--  espacio-arriba-free-12 --> 
+  </div> 
+  <div class="text-center btn-free espacio-arriba-free-1">
+    <div class="fondo-color esquinas-redondeadas"> 
+      <div class="h-50 lh-100">Escriba cupón:</div>
+      <div class="h-50"><input type="text" (input)="cupon = cupon.toUpperCase()" [(ngModel)]="cupon" class="w-100 a-100 texto-azul text-center esquinas-inferiores-redondeadas" name="" id=""></div>  
+    </div>
+  </div>
+  <div class="text-center btn-free espacio-arriba-free-2">
+    <a href="javascript:void(0)" (click)="cambiarCupon()">
+      <img src="/assets/images/SVG/button.svg" class="btn_img_ingresar"/>
+      <span class="centrar-padre ">Cambiar</span>
+    </a>
+  </div>  
+</div>
+      
+    </div> 
+  </div>
+</ion-content> 

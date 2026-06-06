@@ -1,0 +1,87 @@
+ 
+ .espacio-arriba{
+    margin-top: 2vh;
+} 
+.mandar-abajo{
+    width: 100%;
+    position: fixed;
+    margin: 0 auto;
+    padding: 0;
+    bottom: 2vh; 
+}
+.una-columna{
+  margin-top: 3vh;
+  table{
+    border: 0.5vh solid rgb(212, 212, 212);
+  }
+  .espacio-carta{
+      height: 11vh;
+  }
+
+}
+.dos-columna{
+  margin-top: 10vh;
+  table{
+    border: 0.5vh solid rgb(212, 212, 212);
+  }
+  .espacio-carta{
+    max-height: 9.2vh;
+    max-width: 9.2vh/1.53;
+  }
+
+}
+.tres-columna{
+  table{
+    border: 0.5vh solid rgb(212, 212, 212);
+  }
+  .imagen-carta{
+      height: 3vh;
+  }
+  .espacio-carta{
+      height: 6vh;
+  }
+
+}
+.cuatro-columna{
+  table{
+    border: 0.5vh solid rgb(212, 212, 212);
+  }
+  .imagen-carta{
+      height: 3vh;
+  }
+  .espacio-carta{
+      height: 6vh;
+  }
+
+}
+.img-nav-click{
+    padding-top: 0.25rem;
+    height: 2.5rem;
+    line-height: 2.5rem; 
+  } 
+ 
+  .primer-izq{
+    float: right;
+    margin-right: 1vh;
+    padding: 0;
+  }
+  .primer-cen{
+    margin: 0 auto;
+    padding: 0;
+  }
+  .primer-der{
+    float: left;
+    margin-left: 1vh;
+    padding: 0;
+  }
+
+
+  ion-slides{
+    width: 100%;
+  }
+
+  .swiper-pagination-bullets{
+    bottom: -5px !important;
+    left: 0;
+    width: 100%;
+  }

@@ -1,0 +1,22 @@
+<ion-content>
+  <div class='w-100 fondo-top'> 
+    <div class="parte-superior-t2"> 
+      <div class='w-100' >
+        <div class="nav-bar ">
+          <div class="container"> 
+            <div class="float-left ml-1 img-nav-spc"> 
+               <div class="score-text">{{ jugadorService.getMonedasJugador().toFixed(1) }}</div>
+            </div>
+            <div class="float-right mr-1">
+              <img src="/assets/icon/menu.svg" alt="" title="" class="img-nav" (click)="showMenu()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container parte-inferior-t2 mini-padding">
+      <app-nuevo-tablero   (cambiarVentana)="cambiarVentanaF($event)"  *ngIf="mostrar_pantalla == 'nuevo' ">Nuevo tablero</app-nuevo-tablero>
+      <app-listar-tableros (cambiarVentana)="cambiarVentanaF($event)"  *ngIf="mostrar_pantalla == 'tableros' ">Tableros</app-listar-tableros>
+    </div>
+  </div>
+</ion-content> 

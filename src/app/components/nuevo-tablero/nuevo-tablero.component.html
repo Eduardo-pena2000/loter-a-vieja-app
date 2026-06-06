@@ -1,0 +1,111 @@
+<div class="container">
+  <div class="row titulo-tableros">
+    <div class="col-2 mp-0 text-center"> 
+      <img src="/assets/icon/back.svg" alt="" title="" class="img-nav-click" (click)="listaTableros()">
+    </div>
+    <div class="col-8 mp-0 text-center ">{{ this.tablerosService.idTablero_editar == '' ? 'Nuevo tablero': 'Editar tablero' }}</div>
+    <div class="col-2 mp-0 text-center"> 
+      <img src="/assets/icon/cross.svg" alt="" title="" class="img-nav-click" (click)="presentarAlertaEliminar()"> 
+    </div>
+  </div> 
+</div> 
+      <ul class="horizontal-grid " *ngIf="selecciona_carta != -1">
+        <li *ngFor="let carta of cartas" class="imagen-carta"> 
+          <img [src]="'/assets/figuras/' + carta + '.jpg'" alt="" title="" class="imagen-carta" (click)="cartaSeleccionada( carta )">
+        </li>  
+      </ul>   
+
+      <div class="mensaje-seleccionar" *ngIf="selecciona_carta == -1">Selecciona una carta para cambiarla</div>
+
+      <table class="espacio-seleccion-tablero">
+        <tr>
+          <td class="">
+            <img [src]="'/assets/figuras/' + tablero[0] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 0 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(0)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[1] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 1 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(1)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[2] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 2 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(2)">
+          </td>
+          <td> 
+            <img [src]="'/assets/figuras/' + tablero[3] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 3 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(3)">
+          </td>
+        </tr> 
+        
+        <tr>
+          <td class="">
+            <img [src]="'/assets/figuras/' + tablero[4] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 4 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(4)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[5] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 5 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(5)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[6] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 6 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(6)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[7] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 7 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(7)">
+          </td>
+        </tr>
+        <tr>
+          <td class="">
+            <img [src]="'/assets/figuras/' + tablero[8] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 8 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(8)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[9] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 9 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(9)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[10] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 10 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(10)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[11] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 11 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(11)">
+          </td>
+        </tr>
+        <tr>
+          <td class="">
+            <img [src]="'/assets/figuras/' + tablero[12] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 12 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(12)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[13] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 13 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(13)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[14] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 14 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(14)">
+          </td>
+          <td>
+            <img [src]="'/assets/figuras/' + tablero[15] + '.jpg'" alt="" title="" [ngClass]=" selecciona_carta == 15 ? 'espacio-carta-seleccionada' : 'espacio-carta' " class="imagen-carta espacio-carta" (click)="esperarCarta(15)">
+          </td>
+        </tr>
+      </table> 
+        <div class="row">
+          <div class="col"  *ngIf=" selecciona_carta == -1 && cartas_pendinetes ">
+            <div class="text-center carta-btn">
+              <a (click)="llenarAlAzar()">
+                <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero"/><span class="centrar-padre-tablero fuente-boton-pequena">Llenar al azar</span>
+              </a>
+            </div> 
+          </div>
+          <div class="col" *ngIf=" selecciona_carta != -1 ">
+            <div class="text-center carta-btn">
+              <a (click)="cartaAzar()">
+                <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero"/><span class="centrar-padre-tablero fuente-boton-pequena">Figura al azar</span>
+              </a>
+            </div> 
+          </div>  
+            <div class="col" *ngIf=" !cartas_pendinetes && selecciona_carta == -1 ">
+              <div class="text-center carta-btn">
+                <a (click)="vaciarTablero()">
+                  <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero"/><span class="centrar-padre-tablero fuente-boton-pequena">Vaciar tablero</span>
+                </a>
+              </div> 
+            </div> 
+
+          
+          <div class="col" *ngIf="!cartas_pendinetes">
+            <div class="text-center carta-btn">
+              <a href="javascript:void(0)" (click)="guardarTablero()">
+                <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero"/><span class="centrar-padre-tablero fuente-boton-pequena">Guardar</span>
+              </a>
+            </div>
+
+          </div>
+        </div>

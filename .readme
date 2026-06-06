@@ -1,0 +1,18 @@
+Para corregir el audio
+Audio IOS
+from:
+line 87: NSString* basePath = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"www"];
+to
+line 87: NSString* basePath = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"public"];
+
+
+
+//Audio Android
+android\capacitor-cordova-android-plugins\src\main\java\com\rjfun\cordova\plugin\nativeaudio\NativeAudio.java
+www to public
+
+
+//Google login
+android/app/src/main/res/values/strings.xml
+<string name="server_client_id">-b63e92lbufj0hv0ej7kql10f3ganjh3u.apps.googleusercontent.com</string>
+

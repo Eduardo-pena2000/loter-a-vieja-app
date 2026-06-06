@@ -1,0 +1,43 @@
+<ion-content 
+>
+  <div class='w-100 fondo-top' 
+            > 
+    <div class="parte-superior"> 
+      <div class='w-100' >
+        <div class="nav-bar overflow-hidden">
+          <div class="container"> 
+            <div class="float-left ml-1 img-nav-spc"> 
+               <div class="score-text">{{ jugadorService.getMonedasJugador().toFixed(1) }}</div>
+            </div>
+            <div class="float-right mr-1">
+              <img src="/assets/icon/menu.svg" alt="" title="" class="img-nav" (click)="showMenu()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container parte-inferior mini-padding">
+      <div class="row flotar-arriba espacio-mini-padding">
+        <div class="col mp-0">
+          <div class="boton-superior bordes-superiores text-center" 
+          [ngClass]=" opcionActiva == 'opciones' ? 'fondo-blanco' : 'fondo-azul'" 
+          (click)="activar('opciones')">Crear</div>
+        </div>
+        <div class="col mp-0" *ngIf="jugadorService.getTipoJugador() == 'VIP'">
+          <div class="boton-superior bordes-superiores text-center" 
+          [ngClass]=" opcionActiva == 'vip' ? 'fondo-blanco' : 'fondo-azul'" 
+          (click)="activar('vip')">VIP</div>
+          <div class="corona-superior"></div> 
+        </div>
+        <div class="col mp-0">
+          <div class="boton-superior bordes-superiores text-center" 
+          [ngClass]=" opcionActiva == 'free' ? 'fondo-blanco' : 'fondo-azul'" 
+          (click)="activar('free')">Salas</div>
+        </div>
+      </div> 
+        <app-listar-opciones *ngIf="opcionActiva == 'opciones'"></app-listar-opciones>
+        <app-listar-vip *ngIf="opcionActiva == 'vip'"></app-listar-vip>
+        <app-listar-free *ngIf="opcionActiva == 'free'"></app-listar-free> 
+      </div> 
+  </div>
+</ion-content> 

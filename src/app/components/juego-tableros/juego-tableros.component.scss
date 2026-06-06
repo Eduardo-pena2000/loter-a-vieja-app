@@ -1,0 +1,335 @@
+.espacio-arriba-juego{
+    margin-top: 3vh;
+}
+.carta-seleccionada-tapa::after{ 
+  background: url("../../../assets/images/SVG/tapa.svg") ; 
+}
+.carta-seleccionada-frijol::after{ 
+  background: url("../../../assets/images/SVG/frijol.svg") ; 
+}
+.carta-seleccionada-f1peso::after{ 
+  background: url("../../../assets/images/SVG/1peso.svg") ; 
+}
+.carta-seleccionada-f5pesos::after{ 
+  background: url("../../../assets/images/SVG/5pesos.svg") ; 
+}
+.carta-seleccionada-f50c::after{ 
+  background: url("../../../assets/images/SVG/50c.svg") ; 
+}
+.carta-seleccionada-garza::after{ 
+  background: url("../../../assets/images/SVG/garza.svg") ; 
+}
+.carta-seleccionada-frijolAzul::after{ 
+  background: url("../../../assets/images/SVG/frijolAzul.svg") ; 
+}
+
+.una-columna{
+    margin-top: 8vh;
+    table{
+      border: 0.5vh solid rgb(212, 212, 212);
+    }
+    .espacio-carta{
+        max-height: 13vh;
+    }
+   
+    .carta-bloqueada{
+      position: relative;
+    }
+    .carta-bloqueada::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 8.57vh;
+        height: 13vh; 
+        background-image: linear-gradient(120deg, #525252, #555555);
+        opacity: .5;  
+        z-index: 100;
+    }
+       
+  .carta-seleccionada-tapa, .carta-seleccionada-frijol, .carta-seleccionada-f1peso, .carta-seleccionada-f5pesos, .carta-seleccionada-f50c, .carta-seleccionada-garza, .carta-seleccionada-frijolAzul{
+    position: relative;
+  }
+  
+  .carta-seleccionada-tapa::before, .carta-seleccionada-frijol::before, .carta-seleccionada-f1peso::before, .carta-seleccionada-f5pesos::before, .carta-seleccionada-f50c::before, .carta-seleccionada-garza::before, .carta-seleccionada-frijolAzul::before{  
+      content: ""; // ::before and ::after both require content
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 8.57vh;
+      height: 13vh; 
+      background-image: linear-gradient(120deg, #d3d3d3, #e6e6e6);
+      opacity: .5;  
+      z-index: 100;
+  }
+  
+  .carta-seleccionada-tapa::after, .carta-seleccionada-frijol::after, .carta-seleccionada-f1peso::after, .carta-seleccionada-f5pesos::after, .carta-seleccionada-f50c::after, .carta-seleccionada-garza::after, .carta-seleccionada-frijolAzul::after{
+      content: ""; // ::before and ::after both require content
+      position: absolute;
+      top: 25%;
+      left: 15%;
+      width: 7.57vh;
+      height: 13vh;
+      z-index: 100;
+      background-repeat: no-repeat;
+      background-size: 70% auto;
+      opacity: 1;  
+  }
+
+  }
+  .dos-columna{
+    margin-top: 15vh;
+    table{
+      border: 0.5vh solid rgb(212, 212, 212);
+    }
+    .espacio-carta{
+      max-height: 9.2vh;
+      max-width: 9vh/1.53;
+    }
+
+       
+   
+    .carta-bloqueada{
+      position: relative;
+    }
+    .carta-bloqueada::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5.3vh;
+        height: 8.5vh;
+        background-image: linear-gradient(120deg, #3b3b3b, #272727);
+        opacity: .6;  
+        z-index: 100;
+    }
+
+        
+  .carta-seleccionada-tapa, 
+  .carta-seleccionada-frijol, 
+  .carta-seleccionada-f1peso, 
+  .carta-seleccionada-f5pesos, 
+  .carta-seleccionada-f50c, 
+  .carta-seleccionada-garza, 
+  .carta-seleccionada-frijolAzul{
+    position: relative;
+  }
+  
+  .carta-seleccionada-tapa::before, 
+  .carta-seleccionada-frijol::before, 
+  .carta-seleccionada-f1peso::before, 
+  .carta-seleccionada-f5pesos::before, 
+  .carta-seleccionada-f50c::before, .carta-seleccionada-garza::before, 
+  .carta-seleccionada-frijolAzul::before{  
+      content: ""; // ::before and ::after both require content
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5.3vh;
+      height: 8.5vh;
+      background-image: linear-gradient(120deg, #d3d3d3, #e6e6e6);
+      opacity: .5;  
+      z-index: 100;
+  }
+  
+  .carta-seleccionada-tapa::after, 
+  .carta-seleccionada-frijol::after, 
+  .carta-seleccionada-f1peso::after, 
+  .carta-seleccionada-f5pesos::after, 
+  .carta-seleccionada-f50c::after, 
+  .carta-seleccionada-garza::after, 
+  .carta-seleccionada-frijolAzul::after{
+      content: ""; // ::before and ::after both require content
+      position: absolute;
+      top: 30%;
+      left: 20%;
+      width: 4.57vh;
+      height: 8.5vh;
+      z-index: 100;
+      background-repeat: no-repeat;
+      background-size: 70% auto;
+      opacity: 1;  
+  }   
+  
+  }
+  .tres-columna{
+    margin-top: 3vh;
+    table{
+      border: 0.5vh solid rgb(212, 212, 212);
+    } 
+    .espacio-carta{
+        height: 7.0vh;
+    }
+     
+   
+    .carta-bloqueada{
+      position: relative;
+    }
+    .carta-bloqueada::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4.57vh;
+        height: 7vh; 
+        background-image: linear-gradient(120deg, #525252, #555555);
+        opacity: .5;  
+        z-index: 100;
+    }
+ 
+    .carta-seleccionada-tapa, 
+    .carta-seleccionada-frijol, 
+    .carta-seleccionada-f1peso, 
+    .carta-seleccionada-f5pesos, 
+    .carta-seleccionada-f50c, 
+    .carta-seleccionada-garza, 
+    .carta-seleccionada-frijolAzul{
+      position: relative;
+    }
+    
+    .carta-seleccionada-tapa::before, 
+    .carta-seleccionada-frijol::before, 
+    .carta-seleccionada-f1peso::before, 
+    .carta-seleccionada-f5pesos::before, 
+    .carta-seleccionada-f50c::before, .carta-seleccionada-garza::before, 
+    .carta-seleccionada-frijolAzul::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4.57vh;
+        height: 7vh; 
+        background-image: linear-gradient(120deg, #d3d3d3, #e6e6e6);
+        opacity: .5;  
+        z-index: 100;
+    }
+    
+    .carta-seleccionada-tapa::after, 
+    .carta-seleccionada-frijol::after, 
+    .carta-seleccionada-f1peso::after, 
+    .carta-seleccionada-f5pesos::after, 
+    .carta-seleccionada-f50c::after, 
+    .carta-seleccionada-garza::after, 
+    .carta-seleccionada-frijolAzul::after{
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 25%;
+        left: 15%;
+        width: 4.57vh;
+        height: 7vh;
+        z-index: 100;
+        background-repeat: no-repeat;
+        background-size: 70% auto;
+        opacity: 1;  
+    }   
+
+  }
+  .cuatro-columna{
+    table{
+      border: 0.5vh solid rgb(212, 212, 212);
+    }
+    .imagen-carta{
+        height: 3vh;
+    }
+    .espacio-carta{
+        height: 7.0vh;
+    }
+  
+     
+   
+    .carta-bloqueada{
+      position: relative;
+    }
+    .carta-bloqueada::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4.57vh;
+        height: 7vh; 
+        background-image: linear-gradient(120deg, #525252, #555555);
+        opacity: .5;  
+        z-index: 100;
+    }
+  
+    .carta-seleccionada-tapa, 
+    .carta-seleccionada-frijol, 
+    .carta-seleccionada-f1peso, 
+    .carta-seleccionada-f5pesos, 
+    .carta-seleccionada-f50c, 
+    .carta-seleccionada-garza, 
+    .carta-seleccionada-frijolAzul{
+      position: relative;
+    }
+    
+    .carta-seleccionada-tapa::before, 
+    .carta-seleccionada-frijol::before, 
+    .carta-seleccionada-f1peso::before, 
+    .carta-seleccionada-f5pesos::before, 
+    .carta-seleccionada-f50c::before, .carta-seleccionada-garza::before, 
+    .carta-seleccionada-frijolAzul::before{  
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4.57vh;
+        height: 7vh; 
+        background-image: linear-gradient(120deg, #d3d3d3, #e6e6e6);
+        opacity: .5;  
+        z-index: 100;
+    }
+    
+    .carta-seleccionada-tapa::after, 
+    .carta-seleccionada-frijol::after, 
+    .carta-seleccionada-f1peso::after, 
+    .carta-seleccionada-f5pesos::after, 
+    .carta-seleccionada-f50c::after, 
+    .carta-seleccionada-garza::after, 
+    .carta-seleccionada-frijolAzul::after{
+        content: ""; // ::before and ::after both require content
+        position: absolute;
+        top: 25%;
+        left: 15%;
+        width: 4.57vh;
+        height: 7vh;
+        z-index: 100;
+        background-repeat: no-repeat;
+        background-size: 70% auto;
+        opacity: 1;  
+    }   
+}
+
+.primer-izq{
+  float: right;
+  margin-right: 1vh;
+  padding: 0;
+}
+.primer-cen{
+  margin: 0 auto;
+  padding: 0;
+}
+.primer-der{
+  float: left;
+  margin-left: 1vh;
+  padding: 0;
+}
+.padre-manita{
+  position: relative;
+}
+.manita {
+  background: url('../../../assets/manita.svg') top center no-repeat; 
+  margin: 0;
+  position: absolute;
+  opacity: 0;
+} 
+
+.animation{
+  width: 25%;
+  height: 25%;
+  opacity: 1;
+  animation:wobble; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 0.75s; /* don't forget to set a duration! */ 
+}
+ion-slides{
+  width: 100%;
+}

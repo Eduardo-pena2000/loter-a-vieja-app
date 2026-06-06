@@ -1,0 +1,41 @@
+$color-principal: #004383;
+$color-blanco: #fff;
+
+.titulo-juego{
+    color: #fff;
+    margin-top: 2vh;
+    font-size: 2vh;
+    font-family: 'Monserrat';
+}
+.texto-superior{
+    color: #fff; 
+    font-size: 2vh;
+    font-family: 'Monserrat';
+
+}
+.texto-codigo{
+    color: $color-principal; 
+    font-size: 2vh;
+    font-family: 'Monserrat';
+    line-height: 2rem;
+}
+
+.espacio-arriba{
+    margin-top: 2vh;
+}
+.espacio-arriba-min{
+    margin-top: 1vh;
+}
+.texto-altura-boton{
+    height: 5vh;
+    line-height: 5vh;
+}
+
+.footer {
+    position: absolute; 
+    bottom: 0;  
+}
+ion-footer{
+    --background: $color-blanco;
+    background: $color-blanco;
+}

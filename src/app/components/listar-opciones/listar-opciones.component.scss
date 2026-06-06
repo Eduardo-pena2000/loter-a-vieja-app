@@ -1,0 +1,74 @@
+
+$altura: 10vh;
+$blanco: #fff;
+$color-principal: #004383;
+
+
+.btn-free {
+    text-align: center;
+    height: $altura; 
+}
+.btn_img_free{
+    height: $altura;
+    margin: 0 auto;
+    padding: 0;
+  } 
+.centrar-padre-altura{
+    line-height: $altura;
+}
+.espacio-arriba-free-1{
+    margin-top: $altura;
+}
+.espacio-arriba-free-12{
+    margin-top: $altura/2;
+}
+.espacio-arriba-free-2{
+    margin-top: $altura;
+}
+
+@media (orientation:portrait) { 
+    .fondo-color{ 
+        height: 12vh;
+        width: 30vh;
+        background: url('../../../assets/images/background/sin-logo-2.png')  no-repeat center center;
+        background-size: 100%;
+        color: $blanco;
+        line-height: 6vh;
+        margin: 0 auto;
+        font-size: 2vh !important;;
+        font-family: 'Monserrat';
+    }
+} 
+@media (orientation:landscape) { 
+    .fondo-color{ 
+        height: 12vh;
+        width: 60vh;
+        background: url('../../../assets/images/background/sin-logo-2.png')  no-repeat center center;
+        background-size: 100%;
+        color: $blanco;
+        line-height: 6vh;
+        margin: 0 auto;
+        font-size: 3vh !important;
+        font-family: 'Monserrat';
+    }
+} 
+.h-100, .a-100{
+    height: 100%;
+}
+.h-50{
+    height: 50%;
+    margin: 0 auto;
+    padding: 0;
+}
+.texto-azul{
+    color: $color-principal;
+}
+.esquinas-redondeadas{
+    border-radius: 15px 15px 15px 15px;
+}
+.esquinas-inferiores-redondeadas{
+    border-radius: 0px 0px 15px 15px;
+}
+.menos-100{
+    margin-top: -10vh;
+}

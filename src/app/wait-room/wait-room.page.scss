@@ -1,0 +1,53 @@
+$color-principal: #004383;
+$color-blanco: #fff;
+
+
+.titulo-juego{
+    color: $color-blanco;
+    margin-top: 2vh;
+    font-size: 2vh;
+    font-family: 'Monserrat';
+}
+.espacio-arriba{
+    margin-top: 2vh;
+}
+.texto-superior{
+    color: $color-blanco; 
+    font-size: 2vh;
+    font-family: 'Monserrat';
+
+}
+
+.texto-codigo{
+    color: $color-principal; 
+    font-size: 2vh;
+    font-family: 'Monserrat';
+    line-height: 4vh;
+}
+.bottomTipoJuego{
+    position: fixed; 
+    bottom: 0;  
+    width: 80%;;
+    max-width: 800px;
+    text-align: center;
+    /* color: #004383; */
+    font-weight: bold;
+    color: #fff;
+    background: #004383;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
+.img-nav-spc{
+    background: url(../../assets/icon/score.svg) no-repeat right 0.7vh ;
+    background-size: auto 2.6vh;
+    height: 4vh;
+    /* width: 9rem; */
+    line-height: 4vh;  
+}
+.score-text{
+    text-align: right;
+    padding-right: 0.5rem;
+}

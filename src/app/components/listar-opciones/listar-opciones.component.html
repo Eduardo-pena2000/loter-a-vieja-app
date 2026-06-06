@@ -1,0 +1,34 @@
+<div class="container " *ngIf=" tipoVentana == 'botones' "> 
+  <div class="text-center btn-free espacio-arriba-free-1">
+    <a href="javascript:void(0)" (click)="crear_sala()">
+      <img src="/assets/images/SVG/button.svg" class="btn_img_ingresar"/>
+      <span class="centrar-padre ">Crear Sala</span>
+    </a>
+  </div> 
+
+    <div class="text-center btn-free espacio-arriba-free-2">
+      <a href="javascript:void(0)" (click)="mostrar_buscar_sala()">
+        <img src="/assets/images/SVG/button.svg" class="btn_img_ingresar"/>
+        <span class="centrar-padre ">Usar código de sala</span>
+      </a>
+    </div>  
+</div>
+<div class="container " *ngIf=" tipoVentana == 'buscar' "> 
+  <div clas=""> <!--  espacio-arriba-free-12 -->
+    <div class="float-left ml-1 "> 
+      <img src="/assets/icon/back.svg" alt="" title="" class="img-nav-2 menos-100" (click)="regresar()">
+    </div>
+  </div> 
+  <div class="text-center btn-free espacio-arriba-free-1">
+    <div class="fondo-color esquinas-redondeadas"> 
+      <div class="h-50 lh-100">Escriba código de sala:</div>
+      <div class="h-50"><input type="text" (input)="idSala = idSala.toUpperCase()" [(ngModel)]="idSala" class="w-100 a-100 texto-azul text-center esquinas-inferiores-redondeadas" name="" id="" maxlength="6"></div>  
+    </div>
+  </div>
+  <div class="text-center btn-free espacio-arriba-free-2">
+    <a href="javascript:void(0)" (click)="buscar_sala()">
+      <img src="/assets/images/SVG/button.svg" class="btn_img_ingresar"/>
+      <span class="centrar-padre ">Buscar sala</span>
+    </a>
+  </div>  
+</div>

@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="row m-0 p-0">
+    <div class="col-5 text-center m-0 p-0">
+      <img src="../../../assets/figuras/{{ juegoService.cartas_cantadas[0] == null ? '0' : juegoService.getDatosCarta( juegoService.cartas_cantadas[0] ).idCarta || '0' }}.jpg" alt="" title="" class="imagen-activa" (click)="regresarTableros()"/>
+    </div>
+    <div class="col-7 color-white m-0 p-0"> 
+      <div class="row m-0 p-0 text-left "> 
+          <button type="button" [ngClass]="{ 'sonido-activo' : juegoService.sonidoActivo , 'sonido-inactivo': !juegoService.sonidoActivo } " class="btn btn-light color-blue font-weight-bold name-button sonido-inactivo" (click)="juegoService.cambiarSonido()">
+            {{ juegoService.cartas_cantadas[0] == null ? 'Esperando' : juegoService.getDatosCarta( juegoService.cartas_cantadas[0] ).nombre || 'Esperando' }}
+          </button> 
+      </div>
+      <div class="row m-0 p-0">
+        <ul class="horizontal-cards">
+          <li *ngFor="let carta of juegoService.cartas_cantadas.slice(1);"> 
+            <img src="../../../assets/figuras/{{ juegoService.cartas_cantadas[0] == null ? '0' :juegoService.getDatosCarta(carta).idCarta || '0' }}.jpg" alt="" title="" />
+          </li> 
+        </ul>
+      </div>
+    </div> 
+  </div>
+  <div class="row ml-2 mr-2">
+    <button type="button" class="btn btn-outline-light w-100 btn-sm" 
+    *ngIf="juegoService.valorTiempoJuego.valor < 0" >
+      Esperando carta
+    </button> 
+    <div class="progress w-100" *ngIf="juegoService.valorTiempoJuego.valor > 0"> 
+      <div class="progress-bar-2  progress-bar-striped progress-bar-animated bg-warning" role="progressbar" [style]=" 'width: ' + (juegoService.tiempoRestante*100 / juegoService.tiempoInicial) + '%'" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" >
+      </div>
+    </div>
+  </div>
+</div>

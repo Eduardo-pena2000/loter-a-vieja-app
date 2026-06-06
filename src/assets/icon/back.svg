@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33" height="33" viewBox="0 0 33 33">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#004383"/>
+      <stop offset="0.274" stop-color="#006da7"/>
+      <stop offset="0.688" stop-color="#0089bf"/>
+      <stop offset="1" stop-color="#007d91"/>
+    </linearGradient>
+  </defs>
+  <g id="Grupo_2077" data-name="Grupo 2077" transform="translate(-18 -218)">
+    <circle id="Elipse_129" data-name="Elipse 129" cx="16.5" cy="16.5" r="16.5" transform="translate(18 218)" fill="url(#linear-gradient)"/>
+    <path id="Trazado_3472" data-name="Trazado 3472" d="M8316.224-3632.286l-9.356,9.357,9.356,9.357" transform="translate(-8277.367 3857.787)" fill="none" stroke="#fff" stroke-width="5"/>
+  </g>
+</svg>

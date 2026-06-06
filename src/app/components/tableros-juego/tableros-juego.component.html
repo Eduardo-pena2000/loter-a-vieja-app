@@ -1,0 +1,108 @@
+<div class="container  mp-0"> 
+  <div class="row text-center mp-0">
+    <div class="col-2"></div>
+    <div class="col-8"> 
+        <h3 class="mp-0 texto-azul text-center">Tableros ({{ tableros.length }} de {{ juegoService.getTablerosDisponibles() }})</h3> 
+    </div>
+    <div class="col-2 mp-0 text-center"  *ngIf="tableros.length  < juegoService.getTablerosDisponibles() "> 
+        <img src="/assets/icon/plus.svg" alt="" title="" class="img-nav-click" (click)="agregarTablero()">   
+    </div> 
+    <div class="col-12 text-center mt-5 texto-negro" *ngIf="tableros.length == 0">
+      No hay tableros seleccionados. Por favor seleccionalos de tu lista.
+    </div>
+    <!--  *ngFor="let noPagina of arregloPaginas"  -->
+    <ion-slides pager="true" [options]="slideOpts">
+      <ion-slide *ngFor="let noPagina of arregloPaginas" > 
+        <div class="row"> 
+          <div 
+          *ngFor="let tablero of tablerosListar(noPagina); index as i"
+          style="margin-bottom: 2vh;"   
+          [ngClass]="{
+            ' una-columna ' : tableros.length == 1,
+            ' dos-columna ' : tableros.length == 2,
+            ' tres-columna ' : tableros.length == 3,
+            ' cuatro-columna ' : tableros.length >= 4,
+            ' col-12 ': ( tableros.length - 1 == (i + valorBasePagina()) ) && tableros.length % 2 != 0,
+            ' col-6 ' : ( tableros.length - 1 != (i + valorBasePagina()) ) || tableros.length % 2 == 0
+          }"
+          class="text-center mp-0" >
+            <table class=""  
+            (click)="open_picker( tablero.idTablero )"
+            cellspacing="0"
+            [ngClass]="{ 
+              ' primer-izq': calculaPosicionTablero(i ) == 'izq', 
+              ' primer-cen':  calculaPosicionTablero(i ) == 'cen',
+              ' primer-der':  calculaPosicionTablero(i ) == 'der'
+            }"
+            >
+              <tr>
+                <td class="">
+                  <img src="/assets/figuras/{{ tablero.cartas[0] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[1] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[2] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[3] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+              </tr> 
+              
+              <tr>
+                <td class="">
+                  <img src="/assets/figuras/{{ tablero.cartas[4] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[5] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[6] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[7] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+              </tr>
+              <tr>
+                <td class="">
+                  <img src="/assets/figuras/{{ tablero.cartas[8] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[9] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[10] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[11] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+              </tr>
+              <tr>
+                <td class="">
+                  <img src="/assets/figuras/{{ tablero.cartas[12] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[13] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[14] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+                <td>
+                  <img src="/assets/figuras/{{ tablero.cartas[15] }}.jpg" alt="" title="" class="imagen-carta espacio-carta" >
+                </td>
+              </tr>
+            </table>
+          </div> 
+        </div>
+      </ion-slide>
+    </ion-slides> 
+  </div>  
+</div>
+<div class="text-center carta-btn mandar-abajo " *ngIf="false">
+  <div class="text-center">
+    <a (click)="agregarTablero()">
+        <img src="../../assets/images/SVG/button.svg" alt="" title="" class="mandar_fondo btn_img_tablero-5" /><span class="centrar-padre-tablero-5 fuente-boton-pequena">Agregar tablero</span>
+    </a>
+  </div>
+</div> 

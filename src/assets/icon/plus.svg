@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33" height="33" viewBox="0 0 33 33">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#004383"/>
+      <stop offset="0.274" stop-color="#006da7"/>
+      <stop offset="0.688" stop-color="#0089bf"/>
+      <stop offset="1" stop-color="#007d91"/>
+    </linearGradient>
+  </defs>
+  <g id="Grupo_2076" data-name="Grupo 2076" transform="translate(-8943 2526)">
+    <g id="Grupo_1841" data-name="Grupo 1841" transform="translate(8925 -2744)">
+      <circle id="Elipse_129" data-name="Elipse 129" cx="16.5" cy="16.5" r="16.5" transform="translate(18 218)" fill="url(#linear-gradient)"/>
+    </g>
+    <line id="Línea_10" data-name="Línea 10" y2="21.718" transform="translate(8959.913 -2519.946)" fill="none" stroke="#fff" stroke-width="6"/>
+    <line id="Línea_9" data-name="Línea 9" x2="20.227" transform="translate(8949.732 -2509.087)" fill="none" stroke="#fff" stroke-width="6"/>
+  </g>
+</svg>

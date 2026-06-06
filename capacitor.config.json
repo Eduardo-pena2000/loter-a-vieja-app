@@ -1,0 +1,21 @@
+{
+  "appId": "mx.topsecret.loterialagarza",
+  "appName": "loteria-la-garza",
+  "bundledWebRuntime": false,
+  "npmClient": "npm",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    },
+  "GoogleAuth": {
+    "scopes": [
+      "profile",
+      "email"
+    ],
+    "serverClientId": "279614992739-cg6n5treu6s08ad3otn3b13l99f9tfi6.apps.googleusercontent.com",
+    "forceCodeForRefreshToken": false
+    }
+  },
+  "cordova": {}
+}
