@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  base_url: 'https://smzmt-2806-2f0-4360-f3d3-140e-6b52-90d4-8339.run.pinggy-free.link',
+  base_url: 'https://loteria-antigua.onrender.com',
   firebaseConfig: {
     apiKey: "AIzaSyBIe_IQdUpcGlnHL9AX54RFi_g0_ddU91k",
     authDomain: "loteria-la-garza-37b52.firebaseapp.com",
